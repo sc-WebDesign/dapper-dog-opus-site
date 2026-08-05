@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Alice", ui-serif, Georgia, serif;
+  --font-body: "Yantramanav", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #faf7f4;
+  --color-brand-100: #f2ece5;
+  --color-brand-200: #e3d6c9;
+  --color-brand-300: #cdb8a3;
+  --color-brand-400: #b1947a;
+  --color-brand-500: #997a5f;
+  --color-brand-600: #806450;
+  --color-brand-700: #685142;
+  --color-brand-800: #55433a;
+  --color-brand-900: #3d302a;
+  --color-brand-950: #241c18;
+
+  --color-accent-50: #f3f7f2;
+  --color-accent-100: #e3ede1;
+  --color-accent-200: #c8dbc4;
+  --color-accent-300: #a2c19d;
+  --color-accent-400: #77a271;
+  --color-accent-500: #578551;
+  --color-accent-600: #426a3e;
+  --color-accent-700: #365433;
+  --color-accent-800: #2d442b;
+  --color-accent-900: #263926;
+  --color-accent-950: #111f11;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    @apply bg-white text-brand-950 antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    @apply font-normal tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-accent-900/20 transition hover:bg-accent-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-200;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-brand-200 bg-white px-7 py-3.5 text-base font-bold text-brand-800 transition hover:border-brand-400 hover:bg-brand-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100;
+  }
+  .section-eyebrow {
+    @apply mb-3 inline-block text-xs font-bold uppercase tracking-[0.22em] text-accent-700;
+  }
+  .card {
+    @apply rounded-xl border border-brand-100 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full bg-brand-50 px-3.5 py-1.5 text-sm font-semibold text-brand-800 ring-1 ring-brand-100;
+  }
+  .social-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-900 shadow-sm ring-1 ring-brand-200 transition hover:bg-accent-50 hover:text-accent-700 hover:ring-accent-300;
+  }
+
+  /* ---- Photography, added in the V2 retrofit. The dog-grooming research is
+     unambiguous: photography, no illustration, and photographs of dogs are
+     unusually load-bearing here because the customer is buying a result they
+     can see. The CSS spaniel head that used to sit in the hero has gone, and
+     a real groomed cocker spaniel has taken its place.
+
+     Sourcing note for anyone extending this: three photo shoots dominate this
+     trade's stock. Two are the shoots Scruffys drew from, so the whole look is
+     out under rule O, not just the individual files. The third shows the
+     groomer in a surgical mask and latex gloves throughout, which reads
+     clinical and is exactly wrong for a business selling patience with
+     frightened animals. ---- */
+  .hero-shot {
+    @apply relative isolate overflow-hidden;
+    min-height: 32rem;
+  }
+  .hero-shot img {
+    @apply absolute inset-0 h-full w-full object-cover;
+    z-index: -2;
+    object-position: 62% 30%;
+  }
+  .hero-scrim {
+    @apply absolute inset-0;
+    z-index: -1;
+    background: linear-gradient(100deg, rgba(43,32,26,0.94) 0%, rgba(43,32,26,0.86) 46%, rgba(43,32,26,0.42) 100%);
+  }
+  .photo-frame {
+    @apply overflow-hidden rounded-2xl border border-brand-200 bg-brand-100 shadow-sm;
+  }
+  .photo-frame img { @apply block h-full w-full object-cover; }
+  .svc-card { @apply overflow-hidden rounded-2xl border border-brand-200 bg-white shadow-sm; }
+  .svc-card img { @apply h-56 w-full object-cover; }
+  .svc-body { @apply p-6; }
+
+  /* ---- Bespoke 2: the coat length guide ---- */
+  .coats { @apply grid grid-cols-2 gap-3 sm:grid-cols-4; }
+  .coat { @apply flex flex-col; }
+  /* Fixed-height box with the swatch bottom-aligned, so all four sit on one
+     baseline and the coat grows UPWARD. Without it the swatches hang from a
+     common top edge and the labels stagger, reading as shorter-is-lower. */
+  .coat-box { @apply flex w-full items-end; height: 124px; }
+  .coat-swatch {
+    @apply block w-full rounded-lg bg-brand-300;
+    background-image: repeating-linear-gradient(
+      86deg,
+      rgba(36, 28, 24, 0.22) 0 2px,
+      transparent 2px 7px
+    );
+  }
+  .coat-1 { height: 44px; }
+  .coat-2 { height: 66px; background-size: auto; }
+  .coat-3 { height: 92px; }
+  .coat-4 { height: 118px; }
+  .coat-name { @apply mt-2.5 block font-display text-base text-brand-950; }
+  .coat-note { @apply mt-1 block text-[13px] leading-snug text-brand-700; }
+
+  .faq-item { @apply border-b border-brand-100; }
+
+  .js-reveal {
+    @apply translate-y-4 opacity-0;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .js-reveal.in { @apply translate-y-0 opacity-100; }
+}
+
+/* Narrow phones: scale the fixed-size drawing so nothing is clipped. */
+@media (max-width: 430px) {
+  .spaniel { transform: scale(0.86); transform-origin: top center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-reveal { @apply translate-y-0 opacity-100; transition: none; }
+}
